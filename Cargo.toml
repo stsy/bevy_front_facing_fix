@@ -1,0 +1,16 @@
+[package]
+name = "bevy_front_facing_fix"
+version = "0.1.0"
+edition = "2024"
+authors = ["Stian E. Syvertsen"]
+description = "Fixes double-sided materials lit from the wrong side on some NVIDIA drivers"
+license = "MIT"
+repository = "https://github.com/stsy/bevy_front_facing_fix"
+publish = false
+
+[dependencies]
+bevy = { version = "0.20", default-features = false, features = ["bevy_asset", "bevy_log", "bevy_shader"] }
+
+[dev-dependencies]
+# The test loads Bevy's real PBR shader library, so it needs bevy_pbr; users of the crate don't.
+bevy = { version = "0.20", default-features = false, features = ["bevy_pbr"] }
